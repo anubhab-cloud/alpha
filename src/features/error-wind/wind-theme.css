@@ -1,0 +1,34 @@
+@keyframes wind-sweep {
+  0% {
+    transform: translate3d(-35vw, 0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--streak-op, 0.4);
+  }
+  85% {
+    opacity: var(--streak-op, 0.4);
+  }
+  100% {
+    transform: translate3d(125vw, -18px, 0);
+    opacity: 0;
+  }
+}
+
+.wind-streak {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #94a3b8 40%, #f8fafc 75%, transparent);
+  pointer-events: none;
+  animation: wind-sweep var(--streak-dur, 2.8s) linear infinite;
+  animation-delay: var(--streak-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wind-streak {
+    animation: none;
+    opacity: 0;
+  }
+}
