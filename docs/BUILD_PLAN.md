@@ -9,7 +9,7 @@ Official window 11:00–15:00 IST, 9 Dec 2026; meaningful pushes every 30 minute
 | 12:30–13:00 | Validated registration and error/success states | feat: implement event registration flow |
 | 13:00–13:30 | Persist registrations and secure organizer view | feat: persist registrations and protect organizer view |
 | 13:30–14:00 | Countdown/status, themes, sponsors/FAQ/contact outside footer | feat: complete festival information and accessibility |
-| 14:00–14:30 | Optional pass/planner if P0/P1 pass; mobile QA | feat: add participant planner and demo pass (only if implemented) |
+| 14:00–14:30 | Approved Memory Orbit gallery and optional pass/planner if P0/P1 pass; mobile QA | feat: add previous-edition gallery (only if implemented) |
 | 14:30–15:00 | Freeze around 14:45, verify production, final README/video | docs: finalize verified submission |
 
 ## Build gates
@@ -21,4 +21,4 @@ Official window 11:00–15:00 IST, 9 Dec 2026; meaningful pushes every 30 minute
 6. Submission: public HTTPS URL tested outside dev session, public repo, README stack/use/demo access, ~2-minute demo video showing mobile browsing, event details, registration and organizer view if implemented. Maintain deployment unchanged after cutoff.
 
 ## Scope cuts
-If time is tight, skip mascot, 3D, venue explorer, recommendations, QR verification and planner before cutting mandatory features. Database/admin is an official bonus; if it fails, label form demo and document missing persistence rather than pretending. No payment, external AI, or footer until owner requests. Before each push check changed files and run available validation. No backdated or empty commits.
+If time is tight, preserve mandatory requirements first; keep the gallery as a simple accessible photo archive if curved animation cannot be finished, and document the deviation. Skip mascot, 3D, venue explorer, recommendations, QR verification and planner before cutting mandatory features. Database/admin is an official bonus; if it fails, label form demo and document missing persistence rather than pretending. No payment, external AI, or footer until owner requests. Before each push check changed files and run available validation. No backdated or empty commits.
