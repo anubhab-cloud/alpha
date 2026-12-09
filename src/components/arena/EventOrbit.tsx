@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-type Entry = { title: string; href: string; category: string; total?: number; selected?: boolean };
+type Entry = { title: string; href: string; category: string; total?: number; selected?: boolean; artwork?: { position: string; description: string } };
 
 function slide(rail: HTMLUListElement | null, direction: number) {
   const panel = rail?.firstElementChild;
@@ -46,8 +46,10 @@ export function EventOrbit({ entries, heading = "Events", canPlay = false }: {
         event.preventDefault();
         slide(viewport.current, event.key === "ArrowRight" ? 1 : -1);
       }}>
-      {entries.map((entry) => <li key={entry.href}>
-        <Link href={entry.href} aria-current={entry.selected ? "page" : undefined}>
+      {entries.map((entry) => <li key={entry.href + entry.title}>
+        <Link href={entry.href} className={entry.artwork ? "rf-orbit-art-link" : undefined} aria-current={entry.selected ? "page" : undefined}>
+          {entry.artwork && <span className="rf-orbit-art" role="img" aria-label={entry.artwork.description}
+            style={{ backgroundPosition: entry.artwork.position }} />}
           <span className="rf-kicker">{entry.category}</span>
           <strong>{entry.title}</strong>
           {entry.total !== undefined && <span>{entry.total} demo registrations</span>}

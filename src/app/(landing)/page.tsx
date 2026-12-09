@@ -1,3 +1,4 @@
+import { galleryFrames } from "@/data/gallery";
 import { EventOrbit } from "@/components/arena/EventOrbit";
 import { dayLabel, events, getEvent, timeLabel } from "@/data/events";
 import Link from "next/link";
@@ -76,9 +77,11 @@ export default function LandingPage() {
             <p className="rf-landing-note">Published times are tentative.</p>
           </section>
           <div id="landing-gallery">
-            <EventOrbit heading="Arena gallery" canPlay entries={events.map(({ title, slug, category }) => ({
-              title, category, href: `/events/${slug}`,
+            <EventOrbit heading="Arena gallery" canPlay entries={galleryFrames.map(({ title, category, description }, index) => ({
+              title, category, href: "/gallery",
+              artwork: { description, position: `${(index % 3) * 50}% ${Math.floor(index / 3) * 50}%` },
             }))} />
+            <p className="rf-landing-note">Illustrations from the local gallery preview.</p>
           </div>
         </div>
       </main>

@@ -154,3 +154,32 @@
 @media (prefers-reduced-motion: reduce) {
   .rf-landing .rf-orbit-controls .rf-orbit-play { display: none; }
 }
+
+.rf-landing .rf-dashboard-rail .rf-orbit-art-link {
+  position: relative;
+  isolation: isolate;
+  color: #fff6dd;
+  background: #241139;
+}
+.rf-landing .rf-orbit-art {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url("/gallery/illustrative-archive.webp") no-repeat;
+  background-size: 300% 300%;
+}
+.rf-landing .rf-orbit-art-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(transparent, #21123ce8 78%);
+}
+.rf-landing .rf-dashboard-rail .rf-orbit-art-link strong,
+.rf-landing .rf-dashboard-rail .rf-orbit-art-link .rf-kicker {
+  align-self: start;
+  padding: .18rem .4rem;
+  background: #21123c;
+  color: #fff6dd;
+}
+.rf-landing .rf-dashboard-rail .rf-orbit-art-link .rf-kicker { color: #ffd050; }
