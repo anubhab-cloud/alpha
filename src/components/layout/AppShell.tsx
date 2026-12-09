@@ -15,7 +15,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main id="main-content" className="flex-1" tabIndex={-1}>
         {children}
       </main>
-      {/* Footer is intentionally deferred per AGENTS.md and PRD.md */}
+      {/* CrowdFooter is rendered at the root layout level (alpha/src/app/layout.tsx) */}
     </div>
   );
 }

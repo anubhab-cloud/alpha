@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
+@import "../styles/crowd-footer.css";
 
 @theme inline {
   --color-background: var(--rf-bg);
