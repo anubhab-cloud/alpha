@@ -1,0 +1,120 @@
+.festival {
+  --rf-arcade-ink: #21123c;
+  --rf-arcade-cream: #fff6dd;
+  --rf-arcade-gold: #ffd050;
+  --rf-bg: #fff6dd;
+  --rf-surface: #fffaf0;
+  --rf-surface-elevated: #f1e6ff;
+  --rf-ink: #21123c;
+  --rf-ink-muted: #5e4873;
+  --rf-border: #c9b1dc;
+  --rf-border-strong: #745b95;
+  --rf-accent: #7131a3;
+  --rf-accent-hover: #ffdd78;
+  --rf-accent-ink: #21123c;
+  --rf-focus: #7131a3;
+  background: var(--rf-bg);
+  color: var(--rf-ink);
+}
+[data-theme="dark"] .festival {
+  --rf-bg: #211139;
+  --rf-surface: #2c1749;
+  --rf-surface-elevated: #3d225d;
+  --rf-ink: #fff6dd;
+  --rf-ink-muted: #dfc9f2;
+  --rf-border: #644384;
+  --rf-border-strong: #a881c8;
+  --rf-accent: #ffd050;
+  --rf-focus: #9feaff;
+}
+.festival .rf-header {
+  background: #241139;
+  color: #fff6dd;
+  border-block-end: 3px solid #120922;
+}
+.festival .rf-bar { min-height: 4.25rem; }
+.festival .rf-header a, .festival .rf-header button { outline-color: #9feaff; }
+.festival .rf-header .rf-landing-brand { color: #fff6dd; }
+.festival .rf-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .35rem .65rem;
+  color: #fff6dd;
+  font-size: .88rem;
+  font-weight: 750;
+}
+.festival .rf-header .rf-nav a[aria-current="page"] { color: #ffd050; box-shadow: inset 0 -3px #ffd050; }
+.festival .rf-header .rf-theme-toggle, .festival .rf-header .rf-menu-trigger {
+  border: 1px solid #9875b5;
+  border-radius: 0;
+  background: #341858;
+  color: #fff6dd;
+}
+.festival .rf-header .rf-menu-trigger { display: inline-flex; }
+.festival .rf-sheet { border-inline-start: 3px solid var(--rf-border-strong); }
+.festival .rf-sheet nav a { border-block-end: 1px solid var(--rf-border); }
+.festival .rf-main { padding-block: clamp(1rem, 3vw, 2.5rem) 6rem; }
+.festival .rf-heading {
+  padding: clamp(1.2rem, 3vw, 2.25rem);
+  margin-block: .7rem 1.5rem;
+  border: 3px solid #190b2f;
+  box-shadow: 5px 5px #130a2480;
+  background: radial-gradient(circle, #fff2 1px, transparent 1.2px) 0 0 / 8px 8px, linear-gradient(135deg,#331761,#7131a3);
+  color: #fff6dd;
+}
+.festival .rf-heading .rf-kicker { color: #ffd050; }
+.festival .rf-heading .rf-intro { color: #fff6dd; }
+.festival .rf-heading h1 {
+  margin-block: .18em;
+  font-size: clamp(2.4rem, 8vw, 5.25rem);
+  text-shadow: 3px 4px #170b2f;
+}
+.festival .rf-heading .rf-intro p { margin-block: .2em 0; }
+.festival .rf-heading a { color: inherit; }
+.festival .rf-button {
+  border: 2px solid var(--rf-border-strong);
+  box-shadow: 2px 2px var(--rf-border);
+}
+.festival .rf-primary {
+  background: #ffd050;
+  border-color: #21123c;
+  box-shadow: 3px 3px #130a2480;
+  color: #21123c;
+}
+.festival .rf-primary:hover { background: #ffdd78; }
+.festival .rf-filters { margin-block: 1rem; }
+.festival .rf-notice { border-inline-start: 4px solid var(--rf-accent); }
+.festival .rf-results h2 { font: 800 .92rem/1.4 ui-monospace, monospace; letter-spacing: .035em; }
+.festival .rf-event-list { list-style: none; border-block-start: 2px solid var(--rf-border-strong); }
+.festival .rf-event-list .rf-event {
+  grid-template-columns: minmax(0,1fr) auto;
+  align-items: center;
+  padding: .85rem .7rem;
+  border-block-end: 1px solid var(--rf-border);
+}
+.festival .rf-event-list h3 { margin-block: .15rem .35rem; }
+.festival .rf-event-list .rf-event-meta { display: block; padding-block-start: .5rem; }
+.festival .rf-event-list .rf-kicker { font-size: .65rem; }
+.festival .rf-event-list .rf-event-arrow {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 2px solid var(--rf-border-strong);
+  box-shadow: 2px 2px var(--rf-border);
+}
+.festival .rf-event-list a:hover .rf-event-arrow { background: #ffd050; color: #21123c; }
+@media (max-width: 26rem) {
+  .festival .rf-header .rf-menu-trigger span { display: none; }
+}
+@media (min-width: 48rem) {
+  .festival .rf-nav { display: flex; margin-inline-start: auto; }
+  .festival .rf-event-list .rf-event { grid-template-columns: minmax(0,1fr) minmax(10rem, 20%) auto; padding-inline: 1rem; }
+  .festival .rf-event-list .rf-event-meta { align-self: center; padding-block: 0; }
+}
+
+@media (max-width: 47.99rem) {
+  .festival .rf-event-list .rf-event-meta { grid-column: 1; padding-block-start: 0; }
+  .festival .rf-event-list .rf-event-arrow { grid-column: 2; grid-row: 1 / span 2; }
+}

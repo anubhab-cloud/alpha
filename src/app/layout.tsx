@@ -4,6 +4,7 @@ import { CrowdFooter } from "@/components/ui/crowd-footer";
 import { FESTIVAL_FACTS } from "@/data/festival";
 import { LokiChatWidget } from "@/features/loki";
 import "./globals.css";
+import "./arcade-brand.css";
 
 export const metadata: Metadata = {
   title: { default: `${FESTIVAL_FACTS.name} — ${FESTIVAL_FACTS.tagline}`, template: "%s | RoboFiesta ’26" },

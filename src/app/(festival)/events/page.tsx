@@ -16,10 +16,10 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
   ));
 
   return <>
-    <FestivalHeading label="9–10 DEC 2026 / RVITM BENGALURU" title="Explore the arenas">
-      <p>Robotics, coding, games and team challenges. Compare events and find your way around the festival.</p>
+    <FestivalHeading label="9–10 DEC 2026 / RVITM BENGALURU" title="Explore Events">
+      <p>Official registration closed · All {events.length} events sold out</p>
     </FestivalHeading>
-    <p className="rf-notice"><strong>Official registration closed.</strong> All 19 events are sold out.</p>
+
     <form className="rf-filters" action="/events">
       <label>Search events<input type="search" name="q" placeholder="Try Robo Race" defaultValue={q} maxLength={100} /></label>
       <label>Category<select name="category" defaultValue={category ?? ""}>
@@ -32,12 +32,13 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
       {(q || category) && <Link className="rf-button" href="/events">Reset filters</Link>}
     </div>
     {results.length === 0 ? <p className="rf-panel">No events match these filters. Try another search or reset the filters.</p> :
-      <ul className="rf-event-grid">
+      <ul className="rf-event-list">
         {results.map((entry) => <li key={entry.slug}>
           <Link className="rf-event" href={`/events/${entry.slug}`}>
-            <span className="rf-split"><span className="rf-kicker">{entry.category}</span><ArrowUpRight size={18} aria-hidden="true" /></span>
-            <h3>{entry.title}</h3><p>{entry.summary}</p>
+            <div><span className="rf-kicker">{entry.category}</span>
+            <h3>{entry.title}</h3><p>{entry.summary}</p></div>
             <span className="rf-event-meta">{entry.day ? dayLabel(entry.day) : "Date TBA"} <span aria-hidden="true">/</span> {entry.team ? teamLabel(entry.team) : "Team size TBA"}</span>
+            <span className="rf-event-arrow"><ArrowUpRight size={17} aria-hidden="true" /></span>
           </Link>
         </li>)}
       </ul>}

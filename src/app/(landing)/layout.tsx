@@ -1,5 +1,5 @@
-import { AppShell } from "@/components/layout/AppShell";
+import "./landing.css";
 
 export default function LandingLayout({ children }: { children: React.ReactNode }) {
-  return <AppShell>{children}</AppShell>;
+  return children;
 }
