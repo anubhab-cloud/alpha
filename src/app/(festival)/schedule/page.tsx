@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FestivalHeading } from "@/components/shared/FestivalHeading";
@@ -28,7 +29,18 @@ export default async function SchedulePage({ searchParams }: { searchParams: Pro
         {agenda.map((entry) => <li key={entry.slug}>
           <Link href={`/events/${entry.slug}`}>
             <span className="rf-kicker">{timeLabel(entry.hours)}</span>
-            <span><strong>{entry.title}</strong><small>{entry.category}</small></span>
+            <span className="rf-agenda-item">
+              <Image
+                src={`/schedule-gifs/${entry.slug}.gif`}
+                alt=""
+                width={40}
+                height={40}
+                unoptimized
+                className="rf-agenda-gif"
+                aria-hidden="true"
+              />
+              <span><strong>{entry.title}</strong><small>{entry.category}</small></span>
+            </span>
             <ArrowUpRight size={18} aria-hidden="true" />
           </Link>
         </li>)}
