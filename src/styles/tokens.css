@@ -1,0 +1,36 @@
+/* Provisional Stage 1 Design Tokens — Industrial Future + Chrome Robotics
+   Pending owner approval before locking final visual styling. */
+
+:root {
+  /* Light theme: warm off-white + crisp dark ink + high-contrast energy accent */
+  --rf-bg: #f7f6f2;
+  --rf-surface: #ffffff;
+  --rf-surface-elevated: #eceae4;
+  --rf-ink: #111114;
+  --rf-ink-muted: #52525b;
+  --rf-border: #d4d4d8;
+  --rf-border-strong: #a1a1aa;
+  --rf-accent: #c24100;
+  --rf-accent-hover: #9a3400;
+  --rf-accent-ink: #ffffff;
+  --rf-focus: #111114;
+  --rf-status-bg: #e4e4e7;
+  --rf-status-ink: #18181b;
+}
+
+[data-theme="dark"] {
+  /* Dark theme: obsidian, carbon, chrome, steel, restrained energy */
+  --rf-bg: #09090b;
+  --rf-surface: #111114;
+  --rf-surface-elevated: #18181b;
+  --rf-ink: #f4f4f5;
+  --rf-ink-muted: #a1a1aa;
+  --rf-border: #27272a;
+  --rf-border-strong: #3f3f46;
+  --rf-accent: #ff5c00;
+  --rf-accent-hover: #ff772b;
+  --rf-accent-ink: #09090b;
+  --rf-focus: #ff5c00;
+  --rf-status-bg: #18181b;
+  --rf-status-ink: #f4f4f5;
+}
