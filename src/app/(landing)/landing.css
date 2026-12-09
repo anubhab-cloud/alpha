@@ -106,3 +106,51 @@
 @media (max-width: 35rem) {
   .rf-landing-actions p { max-width: 12rem; text-wrap: balance; }
 }
+
+.rf-landing {
+  --rf-surface: #341858;
+  --rf-surface-elevated: #46216e;
+  --rf-ink: #fff6dd;
+  --rf-border: #684796;
+  --rf-focus: #9feaff;
+}
+.rf-landing .rf-landing-header {
+  background: radial-gradient(circle, #ffe6ff26 1px, transparent 1.2px) 0 0 / 8px 8px, linear-gradient(100deg,#241139,#43236f);
+  border-bottom-color: #ffd050;
+}
+.rf-landing-program {
+  width: min(calc(100% - 2rem), 71rem);
+  margin: 0 auto;
+  padding: 2.8rem 0 6rem;
+  display: grid;
+  gap: 2.8rem;
+}
+.rf-landing-program h2 { font-size: clamp(1.75rem, 5vw, 2.7rem); font-weight: 850; letter-spacing: -.04em; }
+.rf-landing-section-title { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .85rem; }
+.rf-landing-section-title a { color: #ffe381; text-decoration: underline; text-underline-offset: .22em; }
+.rf-landing-featured { display: grid; gap: .7rem; list-style: none; }
+.rf-landing-featured a {
+  display: grid; height: 100%; gap: .45rem; padding: 1rem;
+  border: 2px solid #21123c; box-shadow: 3px 4px #21123c; background: #fff6dd; color: #21123c;
+}
+.rf-landing-featured a:hover { background: #ffe28b; }
+.rf-landing-featured h3 { font-size: 1.22rem; font-weight: 850; }
+.rf-landing-featured a > span:first-child, .rf-landing-program .rf-kicker { font: 750 .72rem/1.2 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; }
+.rf-landing-program .rf-kicker { color: #ffe381; }
+.rf-landing-technical { border-top: 1px solid #ba9ddd; }
+.rf-landing-technical a { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .24rem 1rem; padding: .77rem .3rem; border-bottom: 1px solid #ba9ddd; }
+.rf-landing-technical a:hover strong { text-decoration: underline; }
+.rf-landing-technical span, .rf-landing-note { color: #f0d8ff; font-size: .88rem; }
+.rf-landing-note { margin-top: .65rem; }
+.rf-landing #landing-gallery { scroll-margin-top: 1rem; }
+.rf-landing .rf-dashboard-orbit h2 { margin-bottom: .7rem; }
+.rf-landing .rf-orbit-controls { display: flex; gap: .6rem; }
+.rf-landing .rf-orbit-controls button {
+  background: #ffd050; color: #21123c; border: 2px solid #21123c;
+  min-height: 44px; padding: .45rem .7rem; font-weight: 800; cursor: pointer;
+}
+@media (min-width: 42rem) { .rf-landing-featured { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .rf-landing .rf-orbit-controls .rf-orbit-play { display: none; }
+}

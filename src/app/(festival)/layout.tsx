@@ -1,6 +1,7 @@
 import { FestivalHeader } from "@/components/layout/FestivalHeader";
 import "./festival.css";
 import "./arcade.css";
+import "./orbit.css";
 
 export default function FestivalLayout({ children }: { children: React.ReactNode }) {
   return <div className="festival">

@@ -1,3 +1,5 @@
+import { EventOrbit } from "@/components/arena/EventOrbit";
+import { dayLabel, events, getEvent, timeLabel } from "@/data/events";
 import Link from "next/link";
 import { ArcadeBrand } from "@/components/shared/ArcadeBrand";
 import type { Metadata } from "next";
@@ -9,6 +11,11 @@ export const metadata: Metadata = {
   description: "RoboFiesta ’26, the annual robotics and technology festival at RVITM Bengaluru. Explore the events and see the festival schedule.",
 };
 
+const featured = ["robo-race", "build-your-web", "valorant"]
+  .map(getEvent).filter((event) => event !== undefined);
+const technical = ["robo-race", "code-battle", "robo-sumo"]
+  .map(getEvent).filter((event) => event !== undefined);
+
 export default function LandingPage() {
   return (
     <div className="rf-landing">
@@ -19,6 +26,7 @@ export default function LandingPage() {
           <Link href="/events">Events</Link>
           <Link href="/schedule">Schedule</Link>
           <Link className="rf-landing-info" href="/info">Festival info</Link>
+          <Link href="#landing-gallery">Gallery</Link>
         </nav>
       </header>
       <main className="rf-landing-main">
@@ -34,6 +42,44 @@ export default function LandingPage() {
           <Link className="rf-landing-primary" href="/events">Explore Events <span aria-hidden="true">↗</span></Link>
           <Link href="/schedule">View Schedule</Link>
           <p>Official registration closed <span aria-hidden="true">·</span> Accommodation full</p>
+        </div>
+        <div className="rf-landing-program">
+          <section aria-labelledby="featured-events">
+            <div className="rf-landing-section-title">
+              <h2 id="featured-events">Featured events</h2>
+              <Link href="/events">All {events.length} events ↗</Link>
+            </div>
+            <ul className="rf-landing-featured">
+              {featured.map((event) => <li key={event.slug}>
+                <Link href={`/events/${event.slug}`}>
+                  <span>{event.category}</span>
+                  <h3>{event.title}</h3>
+                  <p>{event.summary}</p>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </li>)}
+            </ul>
+          </section>
+          <section aria-labelledby="technical-timeline">
+            <div className="rf-landing-section-title">
+              <h2 id="technical-timeline">Technical lineup</h2>
+              <Link href="/schedule">Full schedule ↗</Link>
+            </div>
+            <ul className="rf-landing-technical">
+              {technical.map((event) => <li key={event.slug}>
+                <Link href={`/events/${event.slug}`}>
+                  <strong>{event.title}</strong>
+                  <span>{event.day ? dayLabel(event.day) : "Date TBA"} · {timeLabel(event.hours)}</span>
+                </Link>
+              </li>)}
+            </ul>
+            <p className="rf-landing-note">Published times are tentative.</p>
+          </section>
+          <div id="landing-gallery">
+            <EventOrbit heading="Arena gallery" canPlay entries={events.map(({ title, slug, category }) => ({
+              title, category, href: `/events/${slug}`,
+            }))} />
+          </div>
         </div>
       </main>
     </div>

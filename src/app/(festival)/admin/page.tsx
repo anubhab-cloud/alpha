@@ -1,3 +1,4 @@
+import { EventOrbit } from "@/components/arena/EventOrbit";
 import Link from "next/link";
 import { FestivalHeading } from "@/components/shared/FestivalHeading";
 import { OrganizerBlocked } from "@/components/auth/OrganizerBlocked";
@@ -12,7 +13,10 @@ const pageSize = 25;
 
 export default async function OrganizerPage({ searchParams }: { searchParams: Promise<Query> }) {
   const access = await organizerAccess();
-  if (access.status !== "granted") return <OrganizerBlocked status={access.status} />;
+  if (access.status !== "granted") return <>
+    <OrganizerBlocked status={access.status} />
+    {access.status === "unavailable" && <EventOrbit entries={events.map(({ title, slug, category }) => ({ title, category, href: `/events/${slug}` }))} />}
+  </>;
   const query = await searchParams;
   const selected = query.event ? getEvent(query.event) : undefined;
   const page = /^\d{1,5}$/.test(query.page ?? "") ? Math.max(1, Number(query.page)) : 1;
@@ -27,6 +31,9 @@ export default async function OrganizerPage({ searchParams }: { searchParams: Pr
   const pageHref = (n: number) => `/admin?${new URLSearchParams({ page: String(n), ...(selected ? { event: selected.slug } : {}) })}`;
   return <>
     <FestivalHeading label="DEMO REGISTRATIONS" title="Organizer area"><p>View saved demo registrations and event-wise totals.</p></FestivalHeading>
+    <EventOrbit entries={events.map(({ title, slug, category }) => ({
+      title, category, href: `/admin?event=${slug}`, total: byEvent.get(slug) ?? 0, selected: selected?.slug === slug,
+    }))} />
     <form className="rf-filters" action="/admin">
       <label>Event<select name="event" defaultValue={selected?.slug ?? ""}><option value="">All events</option>
         {events.map((event) => <option value={event.slug} key={event.slug}>{event.title} ({byEvent.get(event.slug) ?? 0})</option>)}

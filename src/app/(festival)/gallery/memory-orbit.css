@@ -1,25 +1,8 @@
-.festival .rf-orbit {
-  container-type: inline-size;
-}
-
-.festival .rf-orbit-window {
-  --orbit-cut: polygon(
-    0 0, 5% 5%, 10% 9%, 15% 12.5%, 20% 15.6%, 25% 18%, 30% 19.9%, 35% 21.5%, 40% 22.5%, 45% 23%, 50% 23.2%,
-    55% 23%, 60% 22.5%, 65% 21.5%, 70% 19.9%, 75% 18%, 80% 15.6%, 85% 12.5%, 90% 9%, 95% 5%, 100% 0,
-    100% 100%, 95% 95%, 90% 91%, 85% 87.5%, 80% 84.4%, 75% 82%, 70% 80.1%, 65% 78.5%, 60% 77.5%, 55% 77%, 50% 76.8%,
-    45% 77%, 40% 77.5%, 35% 78.5%, 30% 80.1%, 25% 82%, 20% 84.4%, 15% 87.5%, 10% 91%, 5% 95%, 0 100%
-  );
-  height: clamp(12rem, 31cqw, 23rem);
-  clip-path: var(--orbit-cut);
-  overflow: hidden;
-  background: var(--rf-surface-elevated);
-  touch-action: pan-y;
-}
 .festival .rf-orbit-track { display: flex; height: 100%; transform: translateX(var(--rf-shift)); transition: transform .6s cubic-bezier(.22,.61,.36,1); }
 .festival .rf-orbit-track[data-instant="true"] { transition: none; }
 .festival .rf-orbit-frame { min-width: 0; position: relative; flex: 0 0 calc(100% / var(--rf-visible)); border-inline-end: 1px solid #1118; overflow: hidden; cursor: pointer; }
 .festival .rf-orbit-frame:focus-visible { z-index: 1; outline-offset: -5px; outline-width: 4px; }
-.festival .rf-orbit-controls { justify-content: center; margin-block-start: .8rem; }
+
 .festival .rf-frame-picture {
   display: block;
   background-color: #342c26;
