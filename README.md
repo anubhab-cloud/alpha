@@ -47,6 +47,15 @@ To create more than just a festival website — an immersive digital experience 
 - Registration confirmation
 - Centralized registration management
 
+### Previous-Year Event Gallery — Memory Orbit
+
+- A dedicated gallery showcasing memorable moments from previous RoboFiesta editions.
+- An immersive, continuous curved panoramic photo ribbon with a subtle 3D perspective.
+- A complete archive organised by year and event, with category/year filters and captions.
+- Accessible full-screen lightbox with keyboard and touch navigation.
+- Responsive interactions: swipe on mobile, drag on desktop, and manual controls to pause or navigate.
+- Use only organiser-approved photographs; clearly labelled placeholders until authentic event photos are provided.
+
 ### User Experience
 
 - Mobile-first responsive design
