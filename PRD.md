@@ -26,6 +26,7 @@ Build an original, fast, mobile-first redesign of the RoboFiesta festival experi
 4. Actual database-backed registrations and protected organizer view. Prefer completing this before optional features.
 
 ### P2 — proposed differentiators, time-boxed
+- Memory Orbit (owner-approved feature/design): dedicated previous-edition event gallery, curved panoramic rotating photo ribbon at entry, complete filterable archive below, accessible lightbox, mobile swipe and homepage preview. See docs/DESIGN.md for locked composition. Real photos supplied later; use labelled placeholders. Prioritize after mandatory features and official bonuses; never pass stock images off as actual memories.
 - RoboPass: unique registration reference plus optional opaque verification token QR; download/share without exposing PII in QR.
 - My Arena: locally saved events, day planner and overlap warning (only when both times known).
 - RoboGuide: original lightweight mascot with curated navigation and FAQ; no AI API needed.
