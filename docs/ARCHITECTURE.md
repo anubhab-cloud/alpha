@@ -16,6 +16,7 @@ alpha/
 ├── plugins/robofiesta-review/
 ├── public/
 │   ├── images/              # original/authorized optimized artwork
+│   │   └── gallery/         # approved previous-edition photos
 │   └── icons/
 ├── src/
 │   ├── app/
@@ -23,6 +24,7 @@ alpha/
 │   │   ├── page.tsx         # home
 │   │   ├── events/page.tsx
 │   │   ├── events/[slug]/page.tsx
+│   │   ├── gallery/page.tsx  # approved Memory Orbit gallery
 │   │   ├── schedule/page.tsx
 │   │   ├── register/page.tsx
 │   │   ├── pass/page.tsx    # optional
@@ -31,8 +33,9 @@ alpha/
 │   │   ├── admin/page.tsx
 │   │   └── api/registrations/route.ts
 │   ├── components/{layout,ui,shared}/
-│   ├── features/{events,registration,schedule,passes,organizer,guide}/
+│   ├── features/{events,registration,schedule,passes,organizer,guide,gallery}/
 │   ├── data/events.ts      # one canonical catalog, verified sources
+│   ├── data/gallery.ts     # owner-supplied photo metadata
 │   ├── lib/{validation,formatting,supabase}/
 │   ├── styles/
 │   └── types/
@@ -53,3 +56,6 @@ POST /api/registrations → validate payload and event/demo status on server →
 
 ## Deployment
 Deploy an early HTTPS preview; separate demo DB from real participant data. Configure environment variables through hosting UI. Never commit .env, tokens or production participant exports. Test public URL from a phone and private/incognito window. No behavior changes after 15:00 IST deadline.
+
+## Gallery module (planned)
+src/features/gallery/{MemoryOrbit.tsx,GalleryPreview.tsx,GalleryGrid.tsx,GalleryFilters.tsx,GalleryLightbox.tsx}. Keep motion/client code isolated from the static archive. Single typed data source: id, src, width, height, alt, caption, year (nullable), event/category (nullable), credit and approved-for-publication flag. Use only authorized actual photos; clearly marked placeholder state until provided. No database or new backend needed. Use Next.js Image if selected, CSS 3D transforms and pointer events with manual fallback. Read approved composition in DESIGN.md before implementing.
