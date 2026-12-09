@@ -30,8 +30,8 @@ const DEFAULT_SOCIAL_LINKS: CrowdFooterSocial[] = [
   },
   {
     label: "Mail",
-    ariaLabel: "Email RoboFiesta at robofiesta.rvitm@rvei.edu.in",
-    href: "mailto:robofiesta.rvitm@rvei.edu.in",
+    ariaLabel: "Contact RoboFiesta",
+    href: "/contact-error",
     kind: "mail",
   },
 ];

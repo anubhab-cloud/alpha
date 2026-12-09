@@ -11,7 +11,7 @@ export function prefersReducedMotion(): boolean {
 }
 
 export function useReducedMotion(): boolean {
-  const [reduced, setReduced] = React.useState(prefersReducedMotion);
+  const [reduced, setReduced] = React.useState(false);
 
   React.useEffect(() => {
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");

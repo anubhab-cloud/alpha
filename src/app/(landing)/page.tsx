@@ -1,7 +1,9 @@
 import { dayLabel, events, getEvent, timeLabel } from "@/data/events";
 import Link from "next/link";
 import { ArcadeBrand } from "@/components/shared/ArcadeBrand";
+import { ThemeToggle } from "@/components/shared/ThemeToggle";
 import type { Metadata } from "next";
+import { GeoGlobe, type GlobeLocation } from "@/components/ui/geo-globe";
 import { ToyboxDriveWorld } from "@/components/ui/toybox-drive-world";
 import { FESTIVAL_FACTS } from "@/data/festival";
 
@@ -14,6 +16,13 @@ const featured = ["robo-race", "build-your-web", "valorant"]
   .map(getEvent).filter((event) => event !== undefined);
 const technical = ["robo-race", "code-battle", "robo-sumo"]
   .map(getEvent).filter((event) => event !== undefined);
+
+const venue: GlobeLocation = {
+  id: "rvitm-bengaluru",
+  label: "RVITM · Bengaluru",
+  lat: 12.873065394498951,
+  lon: 77.57619181674718,
+};
 
 const LINEUP_START_MINUTES = 9 * 60;
 const LINEUP_SPAN_MINUTES = 7 * 60;
@@ -49,6 +58,7 @@ export default function LandingPage() {
           <Link href="/schedule">Schedule</Link>
           <Link className="rf-landing-info" href="/info">Festival info</Link>
           <Link href="/gallery">Gallery</Link>
+          <ThemeToggle />
         </nav>
       </header>
       <main className="rf-landing-main">
@@ -109,6 +119,14 @@ export default function LandingPage() {
               <p className="rf-landing-note">Published times are tentative.</p>
             </section>
           </div>
+          <GeoGlobe
+            className="rf-landing-globe"
+            label="Festival venue globe"
+            locations={[venue]}
+            connections={[]}
+            defaultCenter={venue}
+            autoRotate
+          />
         </div>
       </main>
     </div>

@@ -139,6 +139,15 @@
   outline: 3px solid var(--rf-nb-mint);
   outline-offset: 3px;
 }
+.rf-landing .rf-landing-globe {
+  --rf-surface: #331761;
+  --rf-ink: var(--rf-nb-cream);
+  --rf-border: #ab7dce;
+  --rf-accent: var(--rf-nb-yellow);
+  --rf-accent-hover: #ffe399;
+  width: min(calc(100% - 2rem), 34rem);
+  margin-inline: auto;
+}
 .rf-landing .rf-landing-program {
   max-width: 1100px;
   margin: 0 auto;
