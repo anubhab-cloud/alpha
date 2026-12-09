@@ -7,7 +7,6 @@ import {
   WIND_HISTORY_LEN,
   gustAt,
 } from "./windPhysics";
-import "./wind-theme.css";
 
 export interface WindNotFoundProps {
   onHome: () => void;
@@ -125,7 +124,7 @@ export function WindNotFound({
   return (
     <div
       ref={rootRef}
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-x-hidden overflow-y-auto bg-[#cfd3d8] text-[#1a1c20]"
+      className="fixed inset-0 z-[60] flex items-center justify-center overflow-x-hidden overflow-y-auto bg-[#cfd3d8] text-[#1a1c20]"
       role="dialog"
       aria-modal="true"
       aria-label="404 Page not found"
