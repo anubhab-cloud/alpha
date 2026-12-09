@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import { FESTIVAL_FACTS } from "@/data/festival";
+import { LokiChatWidget } from "@/features/loki";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -10,6 +11,11 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return <html lang="en" data-theme="dark" suppressHydrationWarning>
-    <body className="antialiased"><ThemeProvider>{children}</ThemeProvider></body>
+    <body className="antialiased">
+      <ThemeProvider>
+        {children}
+        <LokiChatWidget />
+      </ThemeProvider>
+    </body>
   </html>;
 }
