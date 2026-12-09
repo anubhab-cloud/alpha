@@ -1,11 +1,8 @@
-export type NavDirection = "precision-rail" | "command-dock";
-
 export interface NavItem {
   label: string;
   href: string;
   shortLabel: string;
   description: string;
-  provisional?: boolean;
 }
 
 export const PRIMARY_NAV_ITEMS: NavItem[] = [
@@ -13,34 +10,36 @@ export const PRIMARY_NAV_ITEMS: NavItem[] = [
     label: "Events",
     shortLabel: "Events",
     href: "/events",
-    description: "Competition directory (Stage 2)",
-    provisional: true,
+    description: "19 competitions across Technical, Auxiliary, and E-games",
   },
   {
     label: "Schedule",
     shortLabel: "Schedule",
     href: "/schedule",
-    description: "Day-wise agenda in IST (Stage 2)",
-    provisional: true,
+    description: "Day 1 & Day 2 agenda in IST",
   },
   {
     label: "Gallery",
     shortLabel: "Gallery",
     href: "/gallery",
-    description: "Memory Orbit archive (Stage 6)",
-    provisional: true,
+    description: "Memory Orbit previous-edition archive",
+  },
+  {
+    label: "My Arena",
+    shortLabel: "Arena",
+    href: "/arena",
+    description: "Saved events and day planner",
   },
   {
     label: "Info",
     shortLabel: "Info",
     href: "/info",
     description: "Sponsors, FAQ & organizer contact",
-    provisional: true,
   },
 ];
 
 export const PRIMARY_CTA = {
   label: "Register",
   href: "/register",
-  description: "Event registration flow (Stage 3)",
+  description: "Demo event registration",
 } as const;
