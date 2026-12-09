@@ -95,7 +95,7 @@ export default function LandingPage() {
                 {technical.map((event) => <li key={event.slug}>
                   <Link className="rf-landing-row" href={`/events/${event.slug}`}>
                     <span className="rf-landing-lineup-name">{event.title}</span>
-                    <span aria-hidden="true">
+                    <span className="rf-landing-track-wrap" aria-hidden="true">
                       <span className="rf-landing-track">
                         <span className="rf-landing-bar" style={lineupBarStyle(event.hours)} />
                       </span>
