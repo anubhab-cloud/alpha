@@ -94,19 +94,7 @@ export function CrowdFooter({
   crowdCount = 64,
 }: CrowdFooterProps) {
   return (
-    <footer className="relative isolate w-full overflow-hidden bg-black font-sans text-white antialiased">
-      {/* Subtle ambient conic glow behind the crowd horizon */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-[-200px] -ml-[420px] h-[520px] w-[840px] animate-orb-spin rounded-full bg-[conic-gradient(from_0deg,#78b8f9,#5667ff,#4d2ff9,#78b8f9)] opacity-[0.18] blur-[140px]"
-      />
-
-      {/* Seamless top blend into page above */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-[1] h-20 bg-gradient-to-b from-black to-transparent"
-      />
-
+    <footer className="rf-crowd-footer relative isolate w-full overflow-hidden font-sans antialiased">
       {/* Crowd + floating socials in front over their heads */}
       <div className="relative w-full pt-12 sm:pt-14">
         {/* Highlighted floating social links in front (z-30) above walking crowd heads */}
@@ -120,31 +108,31 @@ export function CrowdFooter({
                 aria-label={social.ariaLabel}
                 target={isExternal ? "_blank" : undefined}
                 rel={isExternal ? "noopener noreferrer" : undefined}
-                className={`pointer-events-auto group relative flex flex-col items-center gap-2 px-5 py-3 text-white transition-all duration-300 hover:scale-110 hover:text-[#78b8f9] ${
+                className={`pointer-events-auto group relative flex flex-col items-center gap-2 px-5 py-3 text-white transition-all duration-300 hover:scale-110 hover:text-[#e5caff] ${
                   FLOAT_OFFSETS[idx % FLOAT_OFFSETS.length]
                 }`}
               >
                 {/* Soft borderless dark + glow halo so icons pop over moving heads */}
                 <span
                   aria-hidden="true"
-                  className="pointer-events-none absolute -inset-4 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(0,0,0,0.9),rgba(86,103,255,0.22)_55%,transparent)] blur-md transition-opacity duration-300 group-hover:opacity-100"
+                  className="pointer-events-none absolute -inset-4 -z-10 rounded-full bg-[radial-gradient(closest-side,rgba(0,0,0,0.9),rgba(169,105,228,0.2)_55%,transparent)] blur-md transition-opacity duration-300 group-hover:opacity-100"
                 />
 
                 <span
                   className="transition-transform duration-300 group-hover:-translate-y-1"
                   style={{
                     filter:
-                      "drop-shadow(0 0 14px rgba(120, 184, 249, 0.55)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.95))",
+                      "drop-shadow(0 0 14px rgba(197, 149, 244, 0.44)) drop-shadow(0 4px 12px rgba(0, 0, 0, 0.95))",
                   }}
                 >
                   <SocialIcon kind={social.kind} />
                 </span>
 
                 <span
-                  className="text-xs font-semibold tracking-[0.2em] uppercase text-white transition-colors group-hover:text-[#78b8f9] sm:text-sm"
+                  className="text-xs font-semibold tracking-[0.2em] uppercase text-white transition-colors group-hover:text-[#e5caff] sm:text-sm"
                   style={{
                     textShadow:
-                      "0 2px 12px rgba(0, 0, 0, 0.98), 0 0 18px rgba(86, 103, 255, 0.55)",
+                      "0 2px 12px rgba(0, 0, 0, 0.98), 0 0 18px rgba(169, 105, 228, 0.42)",
                   }}
                 >
                   {social.label}

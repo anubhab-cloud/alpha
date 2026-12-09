@@ -31,3 +31,30 @@
 .animate-float-mid {
   animation: floo-float 3.8s ease-in-out 0.5s infinite;
 }
+
+.rf-crowd-footer {
+  --rf-footer-edge: var(--rf-bg, #211139);
+  color: #fff6dd;
+  background:
+    linear-gradient(to bottom, var(--rf-footer-edge), transparent 3rem),
+    radial-gradient(ellipse at 50% 76%, #4b2573, transparent 68%),
+    #211139;
+}
+
+.rf-landing + .rf-crowd-footer {
+  --rf-footer-edge: #7131a3;
+  background: radial-gradient(ellipse at 50% 85%, #4b2573, transparent 62%),
+    linear-gradient(to bottom, var(--rf-footer-edge), #331761 52%, #211139);
+}
+
+.rf-landing + .rf-crowd-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, #fff2 1px, transparent 1.2px) 0 0 / 8px 8px;
+  mask-image: linear-gradient(#000, transparent 65%);
+}
+
+.festival + .rf-crowd-footer { --rf-footer-edge: #fff6dd; }
+[data-theme="dark"] .festival + .rf-crowd-footer { --rf-footer-edge: #211139; }

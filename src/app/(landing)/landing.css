@@ -112,47 +112,247 @@
   --rf-surface-elevated: #46216e;
   --rf-ink: #fff6dd;
   --rf-border: #684796;
-  --rf-focus: #9feaff;
+  --rf-focus: #7ef0c3;
+  --rf-nb-bg: #4a1f7d;
+  --rf-nb-bg2: #3b1766;
+  --rf-nb-ink: #1d0f33;
+  --rf-nb-cream: #fff4d9;
+  --rf-nb-yellow: #ffd84d;
+  --rf-nb-pink: #ff7ab8;
+  --rf-nb-mint: #7ef0c3;
+  --rf-nb-line: rgba(255, 244, 217, 0.28);
 }
 .rf-landing .rf-landing-header {
   background: radial-gradient(circle, #ffe6ff26 1px, transparent 1.2px) 0 0 / 8px 8px, linear-gradient(100deg,#241139,#43236f);
   border-bottom-color: #ffd050;
 }
+.rf-landing-program-band {
+  width: 100%;
+  background-color: var(--rf-nb-bg);
+  background-image: radial-gradient(rgba(255, 244, 217, 0.13) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+  color: var(--rf-nb-cream);
+  font-family: "DM Sans", "Space Grotesk", system-ui, sans-serif;
+  line-height: 1.5;
+}
+.rf-landing-program-band a:focus-visible {
+  outline: 3px solid var(--rf-nb-mint);
+  outline-offset: 3px;
+}
 .rf-landing-program {
-  width: min(calc(100% - 2rem), 71rem);
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 2.8rem 0 6rem;
+  padding: 56px 24px 72px;
   display: grid;
-  gap: 2.8rem;
+  gap: 84px;
 }
-.rf-landing-program h2 { font-size: clamp(1.75rem, 5vw, 2.7rem); font-weight: 850; letter-spacing: -.04em; }
-.rf-landing-section-title { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .4rem 1rem; margin-bottom: .85rem; }
-.rf-landing-section-title a { color: #ffe381; text-decoration: underline; text-underline-offset: .22em; }
-.rf-landing-featured { display: grid; gap: .7rem; list-style: none; }
-.rf-landing-featured a {
-  display: grid; height: 100%; gap: .45rem; padding: 1rem;
-  border: 2px solid #21123c; box-shadow: 3px 4px #21123c; background: #fff6dd; color: #21123c;
+.rf-landing-program h2 {
+  font-family: "Bricolage Grotesque", "Space Grotesk", "Arial Black", sans-serif;
+  font-weight: 800;
+  font-size: clamp(34px, 5vw, 52px);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  margin: 0;
 }
-.rf-landing-featured a:hover { background: #ffe28b; }
-.rf-landing-featured h3 { font-size: 1.22rem; font-weight: 850; }
-.rf-landing-featured a > span:first-child, .rf-landing-program .rf-kicker { font: 750 .72rem/1.2 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .06em; }
-.rf-landing-program .rf-kicker { color: #ffe381; }
-.rf-landing-technical { border-top: 1px solid #ba9ddd; }
-.rf-landing-technical a { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .24rem 1rem; padding: .77rem .3rem; border-bottom: 1px solid #ba9ddd; }
-.rf-landing-technical a:hover strong { text-decoration: underline; }
-.rf-landing-technical span, .rf-landing-note { color: #f0d8ff; font-size: .88rem; }
-.rf-landing-note { margin-top: .65rem; }
+.rf-landing-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.rf-landing-pill {
+  display: inline-flex;
+  align-items: center;
+  color: var(--rf-nb-ink);
+  background: var(--rf-nb-yellow);
+  border: 2px solid var(--rf-nb-ink);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--rf-nb-ink);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.rf-landing-pill:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--rf-nb-ink);
+}
+.rf-landing-pill:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--rf-nb-ink);
+}
+
+/* Featured cards */
+.rf-landing-featured {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.rf-landing-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--rf-nb-cream);
+  color: var(--rf-nb-ink);
+  border: 2px solid var(--rf-nb-ink);
+  border-radius: 18px;
+  padding: 22px 22px 20px;
+  text-decoration: none;
+  box-shadow: 6px 6px 0 var(--rf-nb-ink);
+  transition: transform 0.18s, box-shadow 0.18s;
+}
+.rf-landing-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 10px 10px 0 var(--rf-nb-ink);
+}
+.rf-landing-card:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0 var(--rf-nb-ink);
+}
+.rf-landing-tag {
+  align-self: flex-start;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border: 2px solid var(--rf-nb-ink);
+  border-radius: 999px;
+}
+.rf-landing-tag-tech { background: var(--rf-nb-mint); }
+.rf-landing-tag-game { background: var(--rf-nb-pink); }
+.rf-landing-tag-aux { background: var(--rf-nb-yellow); }
+.rf-landing-card h3 {
+  font-family: "Bricolage Grotesque", "Space Grotesk", "Arial Black", sans-serif;
+  font-weight: 800;
+  font-size: 28px;
+  line-height: 1.1;
+  margin: 18px 0 8px;
+  letter-spacing: -0.01em;
+}
+.rf-landing-card p {
+  margin: 0 0 28px;
+  color: #3d2c59;
+  max-width: 30ch;
+}
+.rf-landing-go {
+  margin-top: auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--rf-nb-ink);
+  color: var(--rf-nb-yellow);
+  font-size: 20px;
+  transition: transform 0.18s;
+}
+.rf-landing-card:hover .rf-landing-go {
+  transform: rotate(45deg);
+}
+
+/* Technical lineup */
+.rf-landing-sub {
+  margin: 8px 0 0;
+  opacity: 0.8;
+  font-size: 15px;
+}
+.rf-landing-technical {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--rf-nb-cream);
+}
+.rf-landing-row {
+  display: grid;
+  grid-template-columns: minmax(150px, 1.1fr) 2fr minmax(210px, 1fr);
+  align-items: center;
+  gap: 20px;
+  padding: 20px 12px;
+  border-bottom: 1px solid var(--rf-nb-line);
+  color: var(--rf-nb-cream);
+  transition: background 0.15s, padding 0.15s;
+}
+.rf-landing-row:hover {
+  background: rgba(255, 244, 217, 0.09);
+  padding-left: 20px;
+}
+.rf-landing-row > span:nth-child(2) {
+  display: block;
+}
+.rf-landing-lineup-name {
+  font-family: "Bricolage Grotesque", "Space Grotesk", "Arial Black", sans-serif;
+  font-weight: 800;
+  font-size: 24px;
+  letter-spacing: -0.01em;
+}
+.rf-landing-track {
+  display: block;
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--rf-nb-bg2);
+  border: 2px solid var(--rf-nb-ink);
+}
+.rf-landing-bar {
+  display: block;
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  border-radius: 999px;
+  background: var(--rf-nb-yellow);
+  border: 2px solid var(--rf-nb-ink);
+}
+.rf-landing-when {
+  text-align: right;
+}
+.rf-landing-when b {
+  display: block;
+  font-size: 17px;
+}
+.rf-landing-note {
+  margin-top: 18px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+.rf-landing-note::before {
+  content: "";
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--rf-nb-yellow);
+  margin-right: 8px;
+}
+
+.rf-landing-program .rf-kicker {
+  font: 750 0.72rem/1.2 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #ffe381;
+}
 .rf-landing #landing-gallery { scroll-margin-top: 1rem; }
-.rf-landing .rf-dashboard-orbit h2 { margin-bottom: .7rem; }
-.rf-landing .rf-orbit-controls { display: flex; gap: .6rem; }
+.rf-landing .rf-dashboard-orbit h2 { margin-bottom: 0.7rem; }
+.rf-landing .rf-orbit-controls { display: flex; gap: 0.6rem; }
 .rf-landing .rf-orbit-controls button {
   background: #ffd050; color: #21123c; border: 2px solid #21123c;
-  min-height: 44px; padding: .45rem .7rem; font-weight: 800; cursor: pointer;
+  min-height: 44px; padding: 0.45rem 0.7rem; font-weight: 800; cursor: pointer;
 }
-@media (min-width: 42rem) { .rf-landing-featured { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+@media (max-width: 820px) {
+  .rf-landing-featured { grid-template-columns: 1fr; }
+  .rf-landing-row { grid-template-columns: 1fr; gap: 10px; }
+  .rf-landing-when { text-align: left; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .rf-landing .rf-orbit-controls .rf-orbit-play { display: none; }
+  .rf-landing .rf-landing-program-band * { transition: none !important; }
 }
 
 .rf-landing .rf-dashboard-rail .rf-orbit-art-link {

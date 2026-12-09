@@ -1,5 +1,3 @@
-import { galleryFrames } from "@/data/gallery";
-import { EventOrbit } from "@/components/arena/EventOrbit";
 import { dayLabel, events, getEvent, timeLabel } from "@/data/events";
 import Link from "next/link";
 import { ArcadeBrand } from "@/components/shared/ArcadeBrand";
@@ -17,6 +15,29 @@ const featured = ["robo-race", "build-your-web", "valorant"]
 const technical = ["robo-race", "code-battle", "robo-sumo"]
   .map(getEvent).filter((event) => event !== undefined);
 
+const LINEUP_START_MINUTES = 9 * 60;
+const LINEUP_SPAN_MINUTES = 7 * 60;
+
+function toMinutes(hhmm: string) {
+  const [hours, minutes] = hhmm.split(":").map(Number);
+  return hours * 60 + minutes;
+}
+
+function lineupBarStyle(hours?: [string, string]) {
+  if (!hours) return { left: "0%", width: "100%" };
+  const start = Math.max(0, toMinutes(hours[0]) - LINEUP_START_MINUTES);
+  const end = Math.min(LINEUP_SPAN_MINUTES, toMinutes(hours[1]) - LINEUP_START_MINUTES);
+  const left = ((start / LINEUP_SPAN_MINUTES) * 100).toFixed(2);
+  const width = ((Math.max(0, end - start) / LINEUP_SPAN_MINUTES) * 100).toFixed(2);
+  return { left: `${left}%`, width: `${width}%` };
+}
+
+function tagClassName(category: string) {
+  if (category === "Technical") return "rf-landing-tag rf-landing-tag-tech";
+  if (category === "E-games") return "rf-landing-tag rf-landing-tag-game";
+  return "rf-landing-tag rf-landing-tag-aux";
+}
+
 export default function LandingPage() {
   return (
     <div className="rf-landing">
@@ -27,7 +48,7 @@ export default function LandingPage() {
           <Link href="/events">Events</Link>
           <Link href="/schedule">Schedule</Link>
           <Link className="rf-landing-info" href="/info">Festival info</Link>
-          <Link href="#landing-gallery">Gallery</Link>
+          <Link href="/gallery">Gallery</Link>
         </nav>
       </header>
       <main className="rf-landing-main">
@@ -44,44 +65,49 @@ export default function LandingPage() {
           <Link href="/schedule">View Schedule</Link>
           <p>Official registration closed <span aria-hidden="true">·</span> Accommodation full</p>
         </div>
-        <div className="rf-landing-program">
-          <section aria-labelledby="featured-events">
-            <div className="rf-landing-section-title">
-              <h2 id="featured-events">Featured events</h2>
-              <Link href="/events">All {events.length} events ↗</Link>
-            </div>
-            <ul className="rf-landing-featured">
-              {featured.map((event) => <li key={event.slug}>
-                <Link href={`/events/${event.slug}`}>
-                  <span>{event.category}</span>
-                  <h3>{event.title}</h3>
-                  <p>{event.summary}</p>
-                  <span aria-hidden="true">↗</span>
-                </Link>
-              </li>)}
-            </ul>
-          </section>
-          <section aria-labelledby="technical-timeline">
-            <div className="rf-landing-section-title">
-              <h2 id="technical-timeline">Technical lineup</h2>
-              <Link href="/schedule">Full schedule ↗</Link>
-            </div>
-            <ul className="rf-landing-technical">
-              {technical.map((event) => <li key={event.slug}>
-                <Link href={`/events/${event.slug}`}>
-                  <strong>{event.title}</strong>
-                  <span>{event.day ? dayLabel(event.day) : "Date TBA"} · {timeLabel(event.hours)}</span>
-                </Link>
-              </li>)}
-            </ul>
-            <p className="rf-landing-note">Published times are tentative.</p>
-          </section>
-          <div id="landing-gallery">
-            <EventOrbit heading="Arena gallery" canPlay entries={galleryFrames.map(({ title, category, description }, index) => ({
-              title, category, href: "/gallery",
-              artwork: { description, position: `${(index % 3) * 50}% ${Math.floor(index / 3) * 50}%` },
-            }))} />
-            <p className="rf-landing-note">Illustrations from the local gallery preview.</p>
+        <div className="rf-landing-program-band">
+          <div className="rf-landing-program">
+            <section aria-labelledby="featured-events">
+              <div className="rf-landing-section-head">
+                <h2 id="featured-events">Featured events</h2>
+                <Link className="rf-landing-pill" href="/events">All {events.length} events ↗</Link>
+              </div>
+              <ul className="rf-landing-featured">
+                {featured.map((event) => <li key={event.slug}>
+                  <Link className="rf-landing-card" href={`/events/${event.slug}`}>
+                    <span className={tagClassName(event.category)}>{event.category}</span>
+                    <h3>{event.title}</h3>
+                    <p>{event.summary}</p>
+                    <span className="rf-landing-go" aria-hidden="true">↗</span>
+                  </Link>
+                </li>)}
+              </ul>
+            </section>
+            <section aria-labelledby="technical-timeline">
+              <div className="rf-landing-section-head">
+                <div>
+                  <h2 id="technical-timeline">Technical lineup</h2>
+                  <p className="rf-landing-sub">Day 1 · {dayLabel(1)} · times in IST</p>
+                </div>
+                <Link className="rf-landing-pill" href="/schedule">Full schedule ↗</Link>
+              </div>
+              <ul className="rf-landing-technical">
+                {technical.map((event) => <li key={event.slug}>
+                  <Link className="rf-landing-row" href={`/events/${event.slug}`}>
+                    <span className="rf-landing-lineup-name">{event.title}</span>
+                    <span aria-hidden="true">
+                      <span className="rf-landing-track">
+                        <span className="rf-landing-bar" style={lineupBarStyle(event.hours)} />
+                      </span>
+                    </span>
+                    <span className="rf-landing-when">
+                      <b>{timeLabel(event.hours).replace(/ IST$/, "")}</b>
+                    </span>
+                  </Link>
+                </li>)}
+              </ul>
+              <p className="rf-landing-note">Published times are tentative.</p>
+            </section>
           </div>
         </div>
       </main>
